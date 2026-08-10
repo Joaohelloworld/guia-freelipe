@@ -1,0 +1,652 @@
+<title>Guia do Administrador — FreeLipe</title>
+<style>
+  :root {
+    --bg: #faf9f7;
+    --surface: #ffffff;
+    --surface-alt: #f4f0e9;
+    --border: #e7e1d6;
+    --ink: #241f1a;
+    --muted: #756c5e;
+    --navy: #1c2b4a;
+    --navy-soft: #33456e;
+    --terracota: #c97c5d;
+    --terracota-dark: #a8613f;
+    --terracota-tint: #f6e9e2;
+    --green: #1e9e5a;
+    --green-bg: #e8f8ef;
+    --amber: #96700a;
+    --amber-bg: #fbf1dc;
+    --red: #c0392b;
+    --red-bg: #fdecea;
+
+    --font-display: ui-serif, Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14171d;
+      --surface: #1b1f27;
+      --surface-alt: #212632;
+      --border: #2b3140;
+      --ink: #ece9e3;
+      --muted: #9aa2c0;
+      --navy: #b7c4e6;
+      --navy-soft: #8fa2d1;
+      --terracota: #e08f6c;
+      --terracota-dark: #c97c5d;
+      --terracota-tint: #2c241f;
+      --green: #59d998;
+      --green-bg: #123424;
+      --amber: #e0b448;
+      --amber-bg: #35290c;
+      --red: #f0796a;
+      --red-bg: #3a1a17;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #14171d;
+    --surface: #1b1f27;
+    --surface-alt: #212632;
+    --border: #2b3140;
+    --ink: #ece9e3;
+    --muted: #9aa2c0;
+    --navy: #b7c4e6;
+    --navy-soft: #8fa2d1;
+    --terracota: #e08f6c;
+    --terracota-dark: #c97c5d;
+    --terracota-tint: #2c241f;
+    --green: #59d998;
+    --green-bg: #123424;
+    --amber: #e0b448;
+    --amber-bg: #35290c;
+    --red: #f0796a;
+    --red-bg: #3a1a17;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--terracota-dark); }
+  :root[data-theme="dark"] a, :root:not([data-theme="light"]) a { color: var(--terracota); }
+
+  ::selection { background: var(--terracota-tint); }
+
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 56px 24px 120px;
+  }
+
+  /* ---------------------------------------------------------- header */
+
+  header.doc-head {
+    margin-bottom: 44px;
+  }
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 28px;
+    color: var(--navy);
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  .wordmark span { color: var(--terracota); }
+
+  .doc-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+
+  h1.doc-title {
+    font-family: var(--font-display);
+    font-size: clamp(30px, 5vw, 40px);
+    line-height: 1.15;
+    margin: 0 0 14px;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+
+  .doc-sub {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 60ch;
+    margin: 0 0 28px;
+  }
+
+  .quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .quick-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .quick-links a .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--terracota); }
+
+  /* ---------------------------------------------------------- toc */
+
+  nav.toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 14px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 56px;
+  }
+
+  nav.toc a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 7px 12px;
+    border-radius: 999px;
+  }
+  nav.toc a:hover { background: var(--surface); color: var(--ink); }
+
+  /* ---------------------------------------------------------- sections */
+
+  section.chapter {
+    padding: 40px 0;
+    border-top: 1px solid var(--border);
+    scroll-margin-top: 24px;
+  }
+  section.chapter:first-of-type { border-top: none; }
+
+  .chapter-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .chapter-num {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--terracota-dark);
+    width: 28px;
+    flex-shrink: 0;
+  }
+  :root[data-theme="dark"] .chapter-num, :root:not([data-theme="light"]) .chapter-num { color: var(--terracota); }
+
+  h2.chapter-title {
+    font-family: var(--font-display);
+    font-size: 26px;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .chapter-intro {
+    color: var(--muted);
+    max-width: 62ch;
+    margin: 0 0 24px;
+  }
+
+  .chapter-body { padding-left: 44px; }
+
+  @media (max-width: 560px) {
+    .chapter-body { padding-left: 0; }
+  }
+
+  /* ---------------------------------------------------------- steps */
+
+  ol.steps {
+    list-style: none;
+    margin: 0 0 22px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  ol.steps li {
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    gap: 12px;
+    align-items: start;
+  }
+
+  ol.steps li::before {
+    counter-increment: step;
+    content: counter(step);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--terracota-dark);
+    background: var(--terracota-tint);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  :root[data-theme="dark"] ol.steps li::before, :root:not([data-theme="light"]) ol.steps li::before { color: var(--terracota); }
+
+  ol.steps { counter-reset: step; }
+
+  ol.steps li p { margin: 0; padding-top: 3px; }
+  ol.steps li strong { color: var(--ink); }
+
+  /* ---------------------------------------------------------- callouts */
+
+  .callout {
+    display: flex;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    margin: 18px 0;
+    border: 1px solid transparent;
+  }
+  .callout .icon { flex-shrink: 0; font-size: 16px; line-height: 1.5; }
+  .callout.tip { background: var(--green-bg); color: var(--green); }
+  .callout.warn { background: var(--amber-bg); color: var(--amber); }
+  .callout.danger { background: var(--red-bg); color: var(--red); }
+  .callout p { margin: 0; color: inherit; }
+  .callout strong { color: inherit; }
+
+  /* ---------------------------------------------------------- mock UI snippets */
+
+  .mock {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 18px 0;
+    box-shadow: 0 2px 10px rgba(20, 15, 10, 0.03);
+  }
+  .mock-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+
+  .mock-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .pill.green { background: var(--green-bg); color: var(--green); }
+  .pill.navy { background: var(--navy); color: #fff; }
+  :root[data-theme="dark"] .pill.navy, :root:not([data-theme="light"]) .pill.navy { background: var(--navy-soft); color: #10131a; }
+
+  .btn-mock {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .btn-mock.accent { background: var(--terracota); color: #fff; border-color: transparent; }
+
+  .field-mock {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: var(--ink);
+  }
+
+  .kv {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 16px;
+    font-size: 13.5px;
+  }
+  .kv dt { color: var(--muted); }
+  .kv dd { margin: 0; font-weight: 600; }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.92em;
+    background: var(--surface-alt);
+    padding: 2px 6px;
+    border-radius: 5px;
+    color: var(--ink);
+  }
+
+  /* ---------------------------------------------------------- misc */
+
+  ul.plain { margin: 0 0 18px; padding-left: 20px; }
+  ul.plain li { margin-bottom: 8px; }
+
+  table.compare {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 18px 0;
+  }
+  table.compare th, table.compare td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.compare th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .table-scroll { overflow-x: auto; }
+
+  footer.doc-foot {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  @media print {
+    body { background: #fff; }
+    nav.toc { display: none; }
+    section.chapter { break-inside: avoid; }
+  }
+</style>
+
+<div class="page">
+
+  <header class="doc-head">
+    <p class="wordmark">Free<span>Lipe</span></p>
+    <p class="doc-eyebrow">Guia do administrador</p>
+    <h1 class="doc-title">Como usar o sistema de ponto</h1>
+    <p class="doc-sub">
+      Este guia explica, passo a passo, como acessar o painel, cadastrar freelancers,
+      acompanhar quem está trabalhando e pagar via Pix. Leva uns 10 minutos pra ler tudo.
+    </p>
+    <div class="quick-links">
+      <a href="#acesso"><span class="dot"></span> Acessar o sistema</a>
+      <a href="#cadastro"><span class="dot"></span> Cadastrar freelancer</a>
+      <a href="#ponto"><span class="dot"></span> Como o freelancer bate ponto</a>
+      <a href="#dashboard"><span class="dot"></span> Painel e turnos abertos</a>
+      <a href="#pagar"><span class="dot"></span> Como pagar</a>
+      <a href="#relatorios"><span class="dot"></span> Relatórios</a>
+      <a href="#duvidas"><span class="dot"></span> Dúvidas comuns</a>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Sumário">
+    <a href="#acesso">1. Acesso</a>
+    <a href="#cadastro">2. Cadastro</a>
+    <a href="#ponto">3. Bater ponto</a>
+    <a href="#dashboard">4. Painel</a>
+    <a href="#pagar">5. Pagamento</a>
+    <a href="#relatorios">6. Relatórios</a>
+    <a href="#seguranca">7. Segurança</a>
+    <a href="#duvidas">8. Dúvidas</a>
+  </nav>
+
+  <!-- ============================================================ 1 -->
+  <section class="chapter" id="acesso">
+    <div class="chapter-head">
+      <span class="chapter-num">01</span>
+      <h2 class="chapter-title">Acessando o sistema</h2>
+    </div>
+    <p class="chapter-intro">
+      Existem duas portas de entrada — uma pra você (administrador) e outra pros freelancers.
+      Nenhuma delas mexe no site principal da empresa.
+    </p>
+    <div class="chapter-body">
+      <div class="table-scroll">
+      <table class="compare">
+        <thead><tr><th>Endereço</th><th>Quem usa</th><th>Precisa de senha?</th></tr></thead>
+        <tbody>
+          <tr><td><code>almofaz.com/admin</code></td><td>Você, o administrador</td><td>Sim</td></tr>
+          <tr><td><code>almofaz.com/ponto</code></td><td>Os freelancers, pra bater ponto</td><td>Não — só o nome</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="callout tip">
+        <span class="icon">💡</span>
+        <p><strong>Dica:</strong> salva o link <code>/admin</code> nos favoritos do navegador. É por ali que você vai entrar todos os dias.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 2 -->
+  <section class="chapter" id="cadastro">
+    <div class="chapter-head">
+      <span class="chapter-num">02</span>
+      <h2 class="chapter-title">Cadastrando um freelancer</h2>
+    </div>
+    <p class="chapter-intro">
+      Antes de alguém conseguir bater ponto, essa pessoa precisa estar cadastrada por você.
+      Sem cadastro, o sistema não reconhece o nome.
+    </p>
+    <div class="chapter-body">
+      <ol class="steps">
+        <li><p>No menu lateral, clique em <strong>Freelancers</strong> → <strong>+ Novo freelancer</strong>.</p></li>
+        <li><p>Preencha o <strong>nome completo</strong> exatamente como a pessoa vai digitar quando bater ponto.</p></li>
+        <li><p>Preencha o <strong>valor por hora</strong> dela (em reais).</p></li>
+        <li><p>Se quiser, já cadastre a <strong>chave Pix</strong> e o tipo (CPF, e-mail, telefone, etc.) — não é obrigatório agora, dá pra completar depois.</p></li>
+        <li><p>Clique em <strong>Salvar</strong>. Pronto — a pessoa já pode acessar <code>/ponto</code> e bater o ponto dela.</p></li>
+      </ol>
+
+      <div class="mock">
+        <p class="mock-label">Como fica na listagem</p>
+        <div class="mock-row">
+          <div class="kv">
+            <dt>Nome</dt><dd>Maria Souza</dd>
+            <dt>Valor/hora</dt><dd>R$ 20,00</dd>
+          </div>
+          <span class="pill green">PIX cadastrado ✓</span>
+          <span class="pill navy">Ativo</span>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <span class="icon">⚠️</span>
+        <p><strong>Nomes repetidos não são permitidos.</strong> Se dois freelancers tiverem o mesmo nome, o sistema pede pra diferenciar de algum jeito (ex: acrescentar o sobrenome da mãe, uma cidade, etc.) — isso evita bater ponto na pessoa errada.</p>
+      </div>
+
+      <p style="margin-top:22px; font-size:14px; color:var(--muted);">
+        Quer tirar alguém de circulação sem apagar o histórico dela? Use <strong>Desativar</strong> em vez de <strong>Excluir</strong>
+        (a exclusão só funciona se a pessoa nunca bateu ponto nenhuma vez).
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 3 -->
+  <section class="chapter" id="ponto">
+    <div class="chapter-head">
+      <span class="chapter-num">03</span>
+      <h2 class="chapter-title">Como o freelancer bate o ponto</h2>
+    </div>
+    <p class="chapter-intro">
+      Isso é o que você pode encaminhar direto pro freelancer — é bem simples, sem senha, sem app pra baixar.
+    </p>
+    <div class="chapter-body">
+      <ol class="steps">
+        <li><p>Acessa <code>almofaz.com/ponto</code> pelo celular ou computador.</p></li>
+        <li><p>Digita o <strong>nome completo</strong> e toca em <strong>Iniciar Turno</strong>.</p></li>
+        <li><p>A tela mostra <strong>"Turno em andamento"</strong>, com um cronômetro contando o tempo.</p></li>
+        <li><p>No fim do expediente, volta na mesma página, digita o nome de novo e toca em <strong>Finalizar Turno</strong>.</p></li>
+        <li><p>Aparece um resumo (tempo trabalhado, valor) e um <strong>QR Code de comprovante</strong> — é só um recibo, não é pagamento.</p></li>
+      </ol>
+      <div class="callout tip">
+        <span class="icon">💡</span>
+        <p>Se a pessoa fechar o navegador no meio do turno, não tem problema — é só voltar em <code>/ponto</code> e digitar o nome de novo a qualquer momento, o turno continua aberto do jeito que estava.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 4 -->
+  <section class="chapter" id="dashboard">
+    <div class="chapter-head">
+      <span class="chapter-num">04</span>
+      <h2 class="chapter-title">Acompanhando pelo painel</h2>
+    </div>
+    <p class="chapter-intro">
+      O <strong>Dashboard</strong> é a primeira tela depois do login — dá uma visão geral de tudo sem precisar procurar nada.
+    </p>
+    <div class="chapter-body">
+      <ul class="plain">
+        <li><strong>Cards no topo</strong> — freelancers ativos, quantas pessoas estão trabalhando agora, horas e valor gasto hoje / semana / mês.</li>
+        <li><strong>Trabalhando agora</strong> — lista ao vivo de quem está com turno aberto, com o valor acumulado até o momento. Atualiza sozinha a cada 15 segundos.</li>
+        <li><strong>Ranking</strong> — quem mais trabalhou no período selecionado.</li>
+        <li><strong>Gráficos</strong> — horas e gastos por dia, e por freelancer.</li>
+      </ul>
+      <p style="font-size:14px; color:var(--muted);">
+        No menu lateral, <strong>Ponto</strong> mostra o histórico completo de todos os registros — dá pra buscar por nome,
+        filtrar por período e corrigir um horário digitado errado (o sistema recalcula o valor sozinho e guarda um registro
+        de quem alterou o quê, na página <strong>Auditoria</strong>).
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 5 -->
+  <section class="chapter" id="pagar">
+    <div class="chapter-head">
+      <span class="chapter-num">05</span>
+      <h2 class="chapter-title">Como pagar um freelancer</h2>
+    </div>
+    <p class="chapter-intro">
+      Esse é o ponto que mais gera dúvida, então vale ler com atenção: <strong>o sistema não paga sozinho.</strong>
+      Ele só organiza as horas, calcula o valor e guarda a chave Pix — quem efetivamente transfere o dinheiro é você, pelo seu banco.
+    </p>
+    <div class="chapter-body">
+      <ol class="steps">
+        <li><p>Vá em <strong>Freelancers</strong> e clique no <strong>nome</strong> da pessoa que você quer pagar.</p></li>
+        <li><p>Na seção <strong>"Dados para pagamento"</strong>, clique em <strong>Mostrar chave PIX</strong>.</p></li>
+        <li><p>Clique em <strong>Copiar PIX</strong> — a chave vai pra área de transferência do seu celular/computador.</p></li>
+        <li><p>Abra o app do seu banco → <strong>Pix</strong> → cole a chave copiada → confirme o valor → finalize a transferência normalmente.</p></li>
+      </ol>
+
+      <div class="mock">
+        <p class="mock-label">Dados para pagamento — exemplo</p>
+        <div class="kv" style="margin-bottom:14px;">
+          <dt>Nome</dt><dd>Maria Souza</dd>
+          <dt>Valor/hora atual</dt><dd>R$ 20,00</dd>
+        </div>
+        <div class="mock-row">
+          <span class="field-mock">47999795478</span>
+          <span class="btn-mock accent">Copiar PIX</span>
+        </div>
+      </div>
+
+      <div class="callout danger">
+        <span class="icon">🚫</span>
+        <p><strong>O QR Code do comprovante não serve pra pagar.</strong> Ele só abre a página com o resumo do turno (tipo um recibo).
+        Se escanear ele com o app do banco, vai dar erro de "Pix inexistente" — isso é esperado, use sempre o botão
+        <strong>Copiar PIX</strong> pra pagar de verdade.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 6 -->
+  <section class="chapter" id="relatorios">
+    <div class="chapter-head">
+      <span class="chapter-num">06</span>
+      <h2 class="chapter-title">Relatórios e planilha</h2>
+    </div>
+    <p class="chapter-intro">
+      Pra fechar a folha do mês, ou conferir quanto cada um recebeu num período específico.
+    </p>
+    <div class="chapter-body">
+      <ol class="steps">
+        <li><p>Menu lateral → <strong>Relatórios</strong>.</p></li>
+        <li><p>Escolha o período (hoje, esta semana, este mês, ou datas personalizadas) e, se quiser, um freelancer específico.</p></li>
+        <li><p>A tabela mostra horas e total a pagar de cada um.</p></li>
+        <li><p>Clique em <strong>Exportar CSV</strong> pra baixar uma planilha (abre no Excel/Google Sheets) — já vem com a chave Pix de cada pessoa, pronta pra organizar os pagamentos do mês.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================================================ 7 -->
+  <section class="chapter" id="seguranca">
+    <div class="chapter-head">
+      <span class="chapter-num">07</span>
+      <h2 class="chapter-title">Segurança — o essencial</h2>
+    </div>
+    <div class="chapter-body">
+      <ul class="plain">
+        <li>Sua senha de administrador é pessoal — não compartilhe com os freelancers nem com terceiros.</li>
+        <li>A chave Pix de cada freelancer só aparece pra quem está logado como admin, e cada vez que alguém visualiza uma chave, fica registrado em <strong>Auditoria</strong> (quem viu, quando).</li>
+        <li>Se você errar um horário ao corrigir um turno, o valor antigo e o novo ficam guardados — nada se perde.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ 8 -->
+  <section class="chapter" id="duvidas">
+    <div class="chapter-head">
+      <span class="chapter-num">08</span>
+      <h2 class="chapter-title">Dúvidas comuns</h2>
+    </div>
+    <div class="chapter-body">
+
+      <p><strong>O freelancer esqueceu de finalizar o turno. E agora?</strong></p>
+      <p style="color:var(--muted); margin-top:-8px;">
+        Vá em <strong>Ponto</strong>, encontre o turno em aberto e clique em <strong>Encerrar manualmente</strong>.
+        Se o horário de saída estiver errado, corrija depois clicando em <strong>Corrigir</strong> — o valor é recalculado sozinho.
+      </p>
+
+      <p><strong>Mudei o valor/hora de alguém. Os turnos antigos mudam junto?</strong></p>
+      <p style="color:var(--muted); margin-top:-8px;">
+        Não. Cada turno guarda o valor/hora do momento em que foi feito. Só os turnos <em>novos</em> usam o valor atualizado.
+      </p>
+
+      <p><strong>Duas pessoas com nomes parecidos — o sistema confunde?</strong></p>
+      <p style="color:var(--muted); margin-top:-8px;">
+        Não. Se o nome digitado for parecido com mais de um cadastro, o sistema pede pra confirmar qual é a pessoa certa
+        antes de bater o ponto.
+      </p>
+
+    </div>
+  </section>
+
+  <footer class="doc-foot">
+    FreeLipe — Sistema de Ponto para Freelancers · Guia do Administrador
+  </footer>
+
+</div>
